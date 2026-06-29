@@ -1,0 +1,73 @@
+{% extends "admin/base.html" %}
+
+{% block title %}Projects{% endblock %}
+
+{% block content %}
+<div class="row g-4">
+  <div class="col-lg-5">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h2 class="h5 mb-3">{% if project %}Edit Project{% else %}Tambah Project{% endif %}</h2>
+        <form method="POST" enctype="multipart/form-data" action="{% if project %}{{ url_for('admin.projects_edit', item_id=project.id) }}{% else %}{{ url_for('admin.projects_create') }}{% endif %}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          {% for field, errors in form.errors.items() %}
+            {% for error in errors %}
+            <div class="alert alert-danger py-2">{{ form[field].label.text }}: {{ error }}</div>
+            {% endfor %}
+          {% endfor %}
+          <div class="mb-3">{{ form.title.label(class_='form-label') }} {{ form.title(class_='form-control') }}</div>
+          <div class="mb-3">{{ form.slug.label(class_='form-label') }} {{ form.slug(class_='form-control') }}</div>
+          <div class="mb-3">{{ form.short_description.label(class_='form-label') }} {{ form.short_description(class_='form-control') }}</div>
+          <div class="mb-3">{{ form.full_description.label(class_='form-label') }} {{ form.full_description(class_='form-control', rows='4') }}</div>
+          <div class="mb-3">{{ form.technologies.label(class_='form-label') }} {{ form.technologies(class_='form-control') }}</div>
+          <div class="mb-3">{{ form.role.label(class_='form-label') }} {{ form.role(class_='form-control') }}</div>
+          <div class="mb-3">{{ form.github_url.label(class_='form-label') }} {{ form.github_url(class_='form-control') }}</div>
+          <div class="mb-3">{{ form.live_url.label(class_='form-label') }} {{ form.live_url(class_='form-control') }}</div>
+          <div class="mb-3">{{ form.image_url.label(class_='form-label') }} {{ form.image_url(class_='form-control', placeholder='Opsional: URL gambar') }}</div>
+          <div class="mb-3">{{ form.image_file.label(class_='form-label') }} {{ form.image_file(class_='form-control') }}</div>
+          {% if project and project.image_url %}
+          <img src="{{ project.image_url }}" alt="{{ project.title }}" class="admin-preview-image mb-3">
+          {% endif %}
+          <div class="form-check mb-3">{{ form.is_featured(class_='form-check-input') }} {{ form.is_featured.label(class_='form-check-label') }}</div>
+          <div class="form-check mb-3">{{ form.is_published(class_='form-check-input') }} {{ form.is_published.label(class_='form-check-label') }}</div>
+          <div class="mb-3">{{ form.display_order.label(class_='form-label') }} {{ form.display_order(class_='form-control') }}</div>
+          <button class="btn btn-dark w-100" type="submit">Simpan</button>
+        </form>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-7">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h2 class="h5 mb-3">Daftar Projects</h2>
+        {% if projects %}
+        <div class="table-responsive">
+          <table class="table align-middle">
+            <thead><tr><th>Foto</th><th>Title</th><th>Slug</th><th>Published</th><th></th></tr></thead>
+            <tbody>
+              {% for item in projects %}
+              <tr>
+                <td>{% if item.image_url %}<img src="{{ item.image_url }}" alt="{{ item.title }}" class="admin-thumb">{% else %}<span class="text-muted">-</span>{% endif %}</td>
+                <td>{{ item.title }}</td>
+                <td>{{ item.slug }}</td>
+                <td>{{ 'Ya' if item.is_published else 'Tidak' }}</td>
+                <td class="text-end">
+                  <a href="{{ url_for('admin.projects_edit', item_id=item.id) }}" class="btn btn-sm btn-outline-primary">Edit</a>
+                  <form method="POST" action="{{ url_for('admin.projects_delete', item_id=item.id) }}" class="d-inline" onsubmit="return confirm('Hapus project ini?');">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <button class="btn btn-sm btn-outline-danger" type="submit">Hapus</button>
+                  </form>
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        {% else %}
+        <p class="text-muted mb-0">Belum ada project.</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

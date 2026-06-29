@@ -1,0 +1,54 @@
+{% extends "admin/base.html" %}
+
+{% block title %}Messages{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm">
+  <div class="card-body">
+    <h2 class="h5 mb-3">Contact Messages</h2>
+    {% if messages %}
+    <div class="table-responsive">
+      <table class="table align-middle">
+        <thead><tr><th>From</th><th>Subject</th><th>Status</th><th></th></tr></thead>
+        <tbody>
+          {% for item in messages %}
+          <tr>
+            <td>{{ item.name }}<br><small class="text-muted">{{ item.email }}</small></td>
+            <td>{{ item.subject or '-' }}<br><small class="text-muted">{{ item.message[:100] }}</small></td>
+            <td>{{ item.status }}</td>
+            <td class="text-end">
+              <form method="POST" action="{{ url_for('admin.messages_status', item_id=item.id) }}" class="d-inline-flex gap-2 align-items-center">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <select name="status" class="form-select form-select-sm">
+                  <option value="new" {% if item.status == 'new' %}selected{% endif %}>new</option>
+                  <option value="read" {% if item.status == 'read' %}selected{% endif %}>read</option>
+                  <option value="archived" {% if item.status == 'archived' %}selected{% endif %}>archived</option>
+                </select>
+                <button class="btn btn-sm btn-outline-primary" type="submit">Update</button>
+              </form>
+              <form method="POST" action="{{ url_for('admin.messages_delete', item_id=item.id) }}" class="d-inline" onsubmit="return confirm('Hapus message ini?');">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button class="btn btn-sm btn-outline-danger" type="submit">Hapus</button>
+              </form>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <p class="text-muted mb-0">Belum ada messages.</p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}<!-- messages.html - Placeholder admin messages page -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Admin Messages (placeholder)</title>
+  </head>
+  <body>
+    <h1>Admin Messages (placeholder)</h1>
+  </body>
+</html>

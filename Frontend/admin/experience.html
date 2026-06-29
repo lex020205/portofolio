@@ -1,0 +1,69 @@
+{% extends "admin/base.html" %}
+
+{% block title %}Experience{% endblock %}
+
+{% block content %}
+<div class="row g-4">
+  <div class="col-lg-5">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h2 class="h5 mb-3">{% if experience %}Edit Experience{% else %}Tambah Experience{% endif %}</h2>
+        <form method="POST" enctype="multipart/form-data" action="{% if experience %}{{ url_for('admin.experience_edit', item_id=experience.id) }}{% else %}{{ url_for('admin.experience_create') }}{% endif %}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          {% for field, errors in form.errors.items() %}
+            {% for error in errors %}
+            <div class="alert alert-danger py-2">{{ form[field].label.text }}: {{ error }}</div>
+            {% endfor %}
+          {% endfor %}
+          <div class="mb-3">{{ form.role.label(class_='form-label') }} {{ form.role(class_='form-control') }}</div>
+          <div class="mb-3">{{ form.organization.label(class_='form-label') }} {{ form.organization(class_='form-control') }}</div>
+          <div class="mb-3">{{ form.location.label(class_='form-label') }} {{ form.location(class_='form-control') }}</div>
+          <div class="row">
+            <div class="col-md-6 mb-3">{{ form.start_date.label(class_='form-label') }} {{ form.start_date(class_='form-control') }}</div>
+            <div class="col-md-6 mb-3">{{ form.end_date.label(class_='form-label') }} {{ form.end_date(class_='form-control') }}</div>
+          </div>
+          <div class="form-check mb-3">{{ form.is_current(class_='form-check-input') }} {{ form.is_current.label(class_='form-check-label') }}</div>
+          <div class="mb-3">{{ form.description.label(class_='form-label') }} {{ form.description(class_='form-control', rows='4') }}</div>
+          <div class="mb-3">{{ form.image_url.label(class_='form-label') }} {{ form.image_url(class_='form-control', placeholder='Opsional: URL foto') }}</div>
+          <div class="mb-3">{{ form.image_file.label(class_='form-label') }} {{ form.image_file(class_='form-control') }}</div>
+          {% if experience and experience.image_url %}
+          <img src="{{ experience.image_url }}" alt="{{ experience.role }}" class="admin-preview-image mb-3">
+          {% endif %}
+          <div class="mb-3">{{ form.display_order.label(class_='form-label') }} {{ form.display_order(class_='form-control') }}</div>
+          <div class="form-check mb-3">{{ form.is_active(class_='form-check-input') }} {{ form.is_active.label(class_='form-check-label') }}</div>
+          <button class="btn btn-dark w-100" type="submit">Simpan</button>
+        </form>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-7">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h2 class="h5 mb-3">Daftar Experience</h2>
+        {% if experiences %}
+        <div class="list-group list-group-flush">
+          {% for item in experiences %}
+          <div class="list-group-item d-flex justify-content-between align-items-start">
+            <div>
+              {% if item.image_url %}<img src="{{ item.image_url }}" alt="{{ item.role }}" class="admin-thumb me-2">{% endif %}
+              <div class="fw-semibold">{{ item.role }}</div>
+              <div class="text-muted small">{{ item.organization or '-' }} · {{ item.location or '-' }}</div>
+            </div>
+            <div class="text-end">
+              <a href="{{ url_for('admin.experience_edit', item_id=item.id) }}" class="btn btn-sm btn-outline-primary">Edit</a>
+              <form method="POST" action="{{ url_for('admin.experience_delete', item_id=item.id) }}" class="d-inline" onsubmit="return confirm('Hapus experience ini?');">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button class="btn btn-sm btn-outline-danger" type="submit">Hapus</button>
+              </form>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+        {% else %}
+        <p class="text-muted mb-0">Belum ada experience.</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

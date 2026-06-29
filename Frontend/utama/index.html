@@ -1,0 +1,693 @@
+<!doctype html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ profile.name if profile else 'Bram Hendrawan' }} — Portfolio</title>
+  <meta name="description" content="{{ profile.short_bio if profile else 'Portfolio Bram Hendrawan — Mahasiswa Sistem Informasi UKSW Salatiga' }}">
+  <meta name="author" content="{{ profile.name if profile else 'Bram Hendrawan' }}">
+
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            dark: { bg: '#0f0f0f', card: '#1a1a1a', border: '#2a2a2a', surface: '#141414' },
+            accent: '#e6c07b',
+            purple: { brand: '#6c63ff' },
+          },
+          fontFamily: {
+            heading: ['Poppins', 'sans-serif'],
+            body: ['Inter', 'sans-serif'],
+          },
+          borderRadius: { card: '12px', btn: '8px' },
+        }
+      }
+    }
+  </script>
+
+  
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
+
+  
+  <link rel="stylesheet" href="{{ url_for('static', filename='utama/css/style.css') }}">
+</head>
+<body class="bg-dark-bg text-white font-body antialiased overflow-x-hidden">
+
+  
+  <div id="loader" class="fixed inset-0 z-[9999] bg-dark-bg flex items-center justify-center transition-opacity duration-700">
+    <div class="loader-content text-center">
+      <div class="loader-ring mb-6">
+        <div class="ring-circle"></div>
+      </div>
+      <p class="text-accent font-heading font-semibold text-lg tracking-widest uppercase">Loading</p>
+    </div>
+  </div>
+
+ 
+  <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      
+      <a href="{{ url_for('admin.admin_index') }}" class="font-heading font-bold text-xl text-white hover:text-accent transition-colors duration-300">
+        <span class="text-accent">B</span>ram<span class="text-purple-brand">.</span>
+      </a>
+
+      
+      <div class="hidden md:flex items-center gap-8">
+        <a href="#hero" class="nav-link active" data-section="hero">Home</a>
+        <a href="#about" class="nav-link" data-section="about">About</a>
+        <a href="#skills" class="nav-link" data-section="skills">Skills</a>
+        <a href="#experience" class="nav-link" data-section="experience">Experience</a>
+        <a href="#projects" class="nav-link" data-section="projects">Projects</a>
+        <a href="#contact" class="nav-link" data-section="contact">Contact</a>
+      </div>
+
+      
+      <button id="menu-toggle" class="md:hidden relative w-8 h-8 flex flex-col justify-center items-center gap-1.5 z-50" aria-label="Menu">
+        <span class="hamburger-line w-6 h-0.5 bg-white transition-all duration-300"></span>
+        <span class="hamburger-line w-6 h-0.5 bg-white transition-all duration-300"></span>
+        <span class="hamburger-line w-4 h-0.5 bg-white transition-all duration-300 ml-auto"></span>
+      </button>
+    </div>
+
+    
+    <div id="mobile-menu" class="mobile-menu md:hidden fixed inset-0 bg-dark-bg/95 backdrop-blur-xl z-40 flex flex-col items-center justify-center gap-8 opacity-0 pointer-events-none transition-all duration-500">
+      <a href="#hero" class="mobile-nav-link text-2xl font-heading font-semibold text-white hover:text-accent transition-colors">Home</a>
+      <a href="#about" class="mobile-nav-link text-2xl font-heading font-semibold text-white hover:text-accent transition-colors">About</a>
+      <a href="#skills" class="mobile-nav-link text-2xl font-heading font-semibold text-white hover:text-accent transition-colors">Skills</a>
+      <a href="#experience" class="mobile-nav-link text-2xl font-heading font-semibold text-white hover:text-accent transition-colors">Experience</a>
+      <a href="#projects" class="mobile-nav-link text-2xl font-heading font-semibold text-white hover:text-accent transition-colors">Projects</a>
+      <a href="#contact" class="mobile-nav-link text-2xl font-heading font-semibold text-white hover:text-accent transition-colors">Contact</a>
+    </div>
+  </nav>
+
+  
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div class="fixed top-20 right-6 z-50 space-y-2" id="flash-messages">
+        {% for category, message in messages %}
+        <div class="flash-msg px-5 py-3 rounded-card text-sm font-medium backdrop-blur-lg border
+          {% if category == 'success' %}bg-emerald-500/20 border-emerald-500/30 text-emerald-300
+          {% elif category == 'danger' %}bg-red-500/20 border-red-500/30 text-red-300
+          {% else %}bg-accent/20 border-accent/30 text-accent{% endif %}">
+          {{ message }}
+        </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  
+  <section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden">
+    
+    <div class="particles-container absolute inset-0 pointer-events-none" aria-hidden="true">
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+    </div>
+
+    
+    <div class="absolute inset-0 flex items-center justify-center pointer-events-none select-none" aria-hidden="true">
+      <span id="hero-bg-text" class="font-heading font-black text-[12vw] md:text-[10vw] text-white/[0.03] uppercase tracking-wider leading-none">
+        PORTFOLIO
+      </span>
+    </div>
+
+    
+    <div class="relative z-10 max-w-7xl mx-auto px-6 flex flex-col lg:flex-row items-center gap-12 lg:gap-20">
+      
+      <div class="hero-photo-wrapper relative flex-shrink-0 order-1 lg:order-1">
+        <div class="orbit-ring"></div>
+        <div class="orbit-ring orbit-ring-2"></div>
+        <div class="orbit-dot orbit-dot-1"></div>
+        <div class="orbit-dot orbit-dot-2"></div>
+        <div class="orbit-dot orbit-dot-3"></div>
+        <div class="hero-photo-container">
+          {% if profile and profile.profile_image_url %}
+          <img src="{{ profile.profile_image_url }}" alt="Foto {{ profile.name }}" class="hero-photo" loading="eager">
+          {% else %}
+          <div class="hero-photo-placeholder">
+            <i data-lucide="user" class="w-20 h-20 text-white/30"></i>
+          </div>
+          {% endif %}
+        </div>
+      </div>
+
+      
+      <div class="text-center lg:text-left order-2 lg:order-2">
+        <p id="hero-greeting" class="text-accent font-medium text-sm md:text-base tracking-widest uppercase mb-3 opacity-0">
+          {{ profile.professional_title if profile and profile.professional_title else 'IT Enthusiast · System Analyst · Multimedia Tech' }}
+        </p>
+        <h1 id="hero-name" class="font-heading font-bold text-4xl sm:text-5xl md:text-6xl lg:text-7xl leading-tight mb-4 opacity-0">
+          {{ profile.name if profile else 'Bram Hendrawan' }}
+        </h1>
+        <div class="flex items-center justify-center lg:justify-start gap-2 mb-6">
+          <span class="text-white/50 text-lg">I'm a</span>
+          <span id="typewriter" class="text-accent font-heading font-semibold text-lg md:text-xl"></span>
+          <span class="typewriter-cursor text-accent">|</span>
+        </div>
+
+        <p id="hero-bio" class="text-white/60 text-base md:text-lg max-w-lg mx-auto lg:mx-0 mb-8 opacity-0">
+          {{ profile.short_bio if profile and profile.short_bio else 'Mahasiswa Sistem Informasi di UKSW Salatiga, berfokus pada analisis sistem, multimedia, dan jaringan.' }}
+        </p>
+
+        
+        <div id="hero-cta" class="flex flex-wrap items-center justify-center lg:justify-start gap-4 mb-8 opacity-0">
+          <a href="{{ cv_download_url if cv_download_url else '#' }}"
+             class="btn-primary group" {% if cv_download_url %}download{% endif %}>
+            <i data-lucide="download" class="w-4 h-4 group-hover:animate-bounce"></i>
+            <span>Download CV</span>
+          </a>
+          <a href="#contact" class="btn-secondary group">
+            <i data-lucide="mail" class="w-4 h-4"></i>
+            <span>Contact Me</span>
+          </a>
+        </div>
+
+      </div>
+    </div>
+
+    
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-60">
+      <span class="text-xs tracking-widest uppercase text-white/40">Scroll</span>
+      <div class="scroll-indicator">
+        <div class="scroll-dot"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="py-24 lg:py-32 relative">
+    <div class="max-w-7xl mx-auto px-6">
+      
+      <div class="flex items-center gap-4 mb-16" data-aos="fade-right">
+        <span class="text-accent font-heading font-semibold text-sm tracking-widest uppercase">02</span>
+        <h2 class="font-heading font-bold text-3xl md:text-4xl">About <span class="text-accent">Me</span></h2>
+        <div class="flex-1 h-px bg-dark-border"></div>
+      </div>
+
+      <div class="grid lg:grid-cols-5 gap-12 lg:gap-16 items-start">
+        
+        <div class="lg:col-span-2 flex justify-center" data-aos="fade-up" data-aos-delay="100">
+          <div class="about-photo-wrapper relative">
+            <div class="about-photo-border"></div>
+            {% if profile and profile.profile_image_url %}
+            <img src="{{ profile.profile_image_url }}" alt="Foto {{ profile.name if profile else 'profil' }}" class="about-photo" loading="lazy">
+            {% else %}
+            <div class="about-photo-placeholder">
+              <i data-lucide="user" class="w-16 h-16 text-white/20"></i>
+            </div>
+            {% endif %}
+          </div>
+        </div>
+
+        
+        <div class="lg:col-span-3" data-aos="fade-up" data-aos-delay="200">
+          <div id="about-text">
+            <p class="text-white/70 text-base md:text-lg leading-relaxed mb-6">
+              {{ profile.about if profile and profile.about else 'Saya adalah mahasiswa Sistem Informasi di Universitas Kristen Satya Wacana (UKSW) Salatiga, Fakultas Teknologi Informasi. Saya memiliki passion di bidang IT, analisis sistem, dan teknologi multimedia. Saat ini aktif sebagai staf NOC FTI UKSW divisi Hardware & Multimedia, menangani kamera profesional, sound system, live streaming, dan troubleshooting jaringan.' }}
+            </p>
+            <div id="about-extra" class="hidden">
+              <p class="text-white/70 text-base md:text-lg leading-relaxed mb-6">
+                Dengan latar belakang SMK jurusan Mekatronika, saya memiliki pemahaman mendalam tentang elektronika dan perawatan hardware. Saya juga aktif mengerjakan berbagai proyek akademik mulai dari analisis proses bisnis, pengembangan sistem enterprise, hingga data warehouse.
+              </p>
+            </div>
+          </div>
+
+          <button id="read-more-btn" class="text-accent text-sm font-medium flex items-center gap-2 hover:gap-3 transition-all duration-300 mb-8">
+            <span>Read More</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+
+          
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
+            <div class="info-chip">
+              <i data-lucide="map-pin" class="w-4 h-4 text-accent"></i>
+              <span>{{ profile.location if profile and profile.location else 'Salatiga, Jawa Tengah' }}</span>
+            </div>
+            <div class="info-chip">
+              <i data-lucide="graduation-cap" class="w-4 h-4 text-purple-brand"></i>
+              <span>Sistem Informasi</span>
+            </div>
+            <div class="info-chip">
+              <i data-lucide="monitor" class="w-4 h-4 text-accent"></i>
+              <span>NOC FTI UKSW</span>
+            </div>
+          </div>
+
+         
+          <div class="grid grid-cols-3 gap-6">
+            <div class="stat-card" data-aos="zoom-in" data-aos-delay="300">
+              <span class="stat-number" data-target="5">0</span><span class="text-accent text-2xl font-bold">+</span>
+              <p class="text-white/40 text-xs mt-1 uppercase tracking-wider">Teknologi</p>
+            </div>
+            <div class="stat-card" data-aos="zoom-in" data-aos-delay="400">
+              <span class="stat-number" data-target="2">0</span><span class="text-accent text-2xl font-bold">+</span>
+              <p class="text-white/40 text-xs mt-1 uppercase tracking-wider">Tahun Aktif</p>
+            </div>
+            <div class="stat-card" data-aos="zoom-in" data-aos-delay="500">
+              <span class="stat-number" data-target="5">0</span><span class="text-accent text-2xl font-bold">+</span>
+              <p class="text-white/40 text-xs mt-1 uppercase tracking-wider">Proyek</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+ 
+  <section id="skills" class="py-24 lg:py-32 relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-6">
+      
+      <div class="flex items-center gap-4 mb-16" data-aos="fade-right">
+        <span class="text-accent font-heading font-semibold text-sm tracking-widest uppercase">03</span>
+        <h2 class="font-heading font-bold text-3xl md:text-4xl"><span class="text-accent">Skills</span></h2>
+        <div class="flex-1 h-px bg-dark-border"></div>
+      </div>
+
+      
+      <div class="skills-orbit-container hidden md:flex items-center justify-center relative" data-aos="fade-up">
+       
+        <div class="skills-center-hub">
+          <span class="font-heading font-bold text-xl text-white">Skills</span>
+          <span class="text-white/40 text-xs mt-1">Tech Stack</span>
+        </div>
+
+        
+        <div class="orbit-visual-ring orbit-visual-ring-1"></div>
+        <div class="orbit-visual-ring orbit-visual-ring-2"></div>
+
+        
+        {% for skill in skills %}
+        <div class="skill-node" data-category="{{ skill.category or 'General' }}" data-index="{{ loop.index0 }}" data-total="{{ skills|length }}"
+             title="{{ skill.name }}{% if skill.description %} — {{ skill.description }}{% endif %}">
+          <div class="skill-node-inner">
+            {% if skill.image_url or skill.icon %}
+            <img src="{{ skill.image_url or skill.icon }}" alt="{{ skill.name }}" class="w-7 h-7 object-contain" loading="lazy">
+            {% else %}
+            <i data-lucide="code-2" class="w-6 h-6 text-accent"></i>
+            {% endif %}
+          </div>
+          <span class="skill-node-label">{{ skill.name }}</span>
+        </div>
+        {% else %}
+        
+        <div class="skill-node" data-index="0" data-total="10" title="Python"><div class="skill-node-inner"><i data-lucide="code-2" class="w-6 h-6 text-accent"></i></div><span class="skill-node-label">Python</span></div>
+        <div class="skill-node" data-index="1" data-total="10" title="HTML"><div class="skill-node-inner"><i data-lucide="file-code" class="w-6 h-6 text-accent"></i></div><span class="skill-node-label">HTML</span></div>
+        <div class="skill-node" data-index="2" data-total="10" title="CSS"><div class="skill-node-inner"><i data-lucide="palette" class="w-6 h-6 text-purple-brand"></i></div><span class="skill-node-label">CSS</span></div>
+        <div class="skill-node" data-index="3" data-total="10" title="JavaScript"><div class="skill-node-inner"><i data-lucide="braces" class="w-6 h-6 text-accent"></i></div><span class="skill-node-label">JavaScript</span></div>
+        <div class="skill-node" data-index="4" data-total="10" title="Laravel"><div class="skill-node-inner"><i data-lucide="code-2" class="w-6 h-6 text-purple-brand"></i></div><span class="skill-node-label">Laravel</span></div>
+        <div class="skill-node" data-index="5" data-total="10" title="Oracle SQL"><div class="skill-node-inner"><i data-lucide="database" class="w-6 h-6 text-accent"></i></div><span class="skill-node-label">Oracle SQL</span></div>
+        <div class="skill-node" data-index="6" data-total="10" title="MySQL"><div class="skill-node-inner"><i data-lucide="database" class="w-6 h-6 text-purple-brand"></i></div><span class="skill-node-label">MySQL</span></div>
+        <div class="skill-node" data-index="7" data-total="10" title="VS Code"><div class="skill-node-inner"><i data-lucide="monitor" class="w-6 h-6 text-accent"></i></div><span class="skill-node-label">VS Code</span></div>
+        <div class="skill-node" data-index="8" data-total="10" title="StarUML"><div class="skill-node-inner"><i data-lucide="shapes" class="w-6 h-6 text-purple-brand"></i></div><span class="skill-node-label">StarUML</span></div>
+        <div class="skill-node" data-index="9" data-total="10" title="Networking"><div class="skill-node-inner"><i data-lucide="wifi" class="w-6 h-6 text-accent"></i></div><span class="skill-node-label">Networking</span></div>
+        {% endfor %}
+      </div>
+
+      
+      <div class="grid grid-cols-3 sm:grid-cols-4 gap-4 md:hidden">
+        {% for skill in skills %}
+        <div class="skill-card-mobile" data-aos="zoom-in" data-aos-delay="{{ (loop.index0 % 6) * 50 }}">
+          {% if skill.image_url or skill.icon %}
+          <img src="{{ skill.image_url or skill.icon }}" alt="{{ skill.name }}" class="w-8 h-8 object-contain mb-2" loading="lazy">
+          {% else %}
+          <i data-lucide="code-2" class="w-7 h-7 text-accent mb-2"></i>
+          {% endif %}
+          <span class="text-white/80 text-xs text-center font-medium">{{ skill.name }}</span>
+        </div>
+        {% else %}
+        <div class="skill-card-mobile" data-aos="zoom-in"><i data-lucide="code-2" class="w-7 h-7 text-accent mb-2"></i><span class="text-white/80 text-xs text-center font-medium">Python</span></div>
+        <div class="skill-card-mobile" data-aos="zoom-in"><i data-lucide="file-code" class="w-7 h-7 text-accent mb-2"></i><span class="text-white/80 text-xs text-center font-medium">HTML</span></div>
+        <div class="skill-card-mobile" data-aos="zoom-in"><i data-lucide="palette" class="w-7 h-7 text-purple-brand mb-2"></i><span class="text-white/80 text-xs text-center font-medium">CSS</span></div>
+        <div class="skill-card-mobile" data-aos="zoom-in"><i data-lucide="braces" class="w-7 h-7 text-accent mb-2"></i><span class="text-white/80 text-xs text-center font-medium">JavaScript</span></div>
+        <div class="skill-card-mobile" data-aos="zoom-in"><i data-lucide="code-2" class="w-7 h-7 text-purple-brand mb-2"></i><span class="text-white/80 text-xs text-center font-medium">Laravel</span></div>
+        <div class="skill-card-mobile" data-aos="zoom-in"><i data-lucide="database" class="w-7 h-7 text-accent mb-2"></i><span class="text-white/80 text-xs text-center font-medium">SQL</span></div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  
+  <section id="experience" class="py-24 lg:py-32 relative">
+    <div class="max-w-7xl mx-auto px-6">
+      
+      <div class="flex items-center gap-4 mb-16" data-aos="fade-right">
+        <span class="text-accent font-heading font-semibold text-sm tracking-widest uppercase">04</span>
+        <h2 class="font-heading font-bold text-3xl md:text-4xl">Experience</h2>
+        <div class="flex-1 h-px bg-dark-border"></div>
+      </div>
+
+      
+      <div class="hidden md:block">
+        <div class="timeline-horizontal">
+          <div class="timeline-line"></div>
+          <div class="timeline-cards flex gap-8 overflow-x-auto pb-8 scrollbar-hide">
+            {% for exp in experiences %}
+            <div class="timeline-card-wrapper flex-shrink-0 w-80" data-aos="slide-up" data-aos-delay="{{ loop.index0 * 150 }}">
+              <div class="timeline-dot-wrapper">
+                <div class="timeline-dot">
+                  <div class="timeline-pulse"></div>
+                </div>
+              </div>
+              <div class="timeline-card">
+                <div class="flex items-start justify-between mb-3">
+                  <div>
+                    <h3 class="font-heading font-semibold text-base text-white">{{ exp.role }}</h3>
+                    <p class="text-accent text-sm">{{ exp.organization or '' }}</p>
+                  </div>
+                  {% if exp.is_current %}
+                  <span class="px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider bg-accent/20 text-accent rounded-full">Now</span>
+                  {% endif %}
+                </div>
+                <p class="text-white/40 text-xs mb-3">
+                  {% if exp.start_date %}{{ exp.start_date.strftime('%b %Y') }}{% endif %}
+                  {% if exp.start_date and (exp.end_date or exp.is_current) %} — {% endif %}
+                  {% if exp.is_current %}Sekarang{% elif exp.end_date %}{{ exp.end_date.strftime('%b %Y') }}{% endif %}
+                </p>
+                <p class="text-white/60 text-sm leading-relaxed">{{ exp.description or '' }}</p>
+              </div>
+            </div>
+            {% else %}
+            
+            <div class="timeline-card-wrapper flex-shrink-0 w-80" data-aos="slide-up">
+              <div class="timeline-dot-wrapper"><div class="timeline-dot"><div class="timeline-pulse"></div></div></div>
+              <div class="timeline-card">
+                <h3 class="font-heading font-semibold text-base text-white mb-1">Staff NOC FTI UKSW</h3>
+                <p class="text-accent text-sm mb-2">Divisi Hardware & Multimedia</p>
+                <p class="text-white/40 text-xs mb-3">2023 — Sekarang</p>
+                <p class="text-white/60 text-sm leading-relaxed">Menangani troubleshooting hardware, instalasi OS, dan dukungan teknis multimedia kampus.</p>
+              </div>
+            </div>
+            <div class="timeline-card-wrapper flex-shrink-0 w-80" data-aos="slide-up" data-aos-delay="150">
+              <div class="timeline-dot-wrapper"><div class="timeline-dot"><div class="timeline-pulse"></div></div></div>
+              <div class="timeline-card">
+                <h3 class="font-heading font-semibold text-base text-white mb-1">Teknisi Multimedia</h3>
+                <p class="text-accent text-sm mb-2">FTI UKSW</p>
+                <p class="text-white/40 text-xs mb-3">2023 — Sekarang</p>
+                <p class="text-white/60 text-sm leading-relaxed">Kamera profesional, sound system, live streaming, pengaturan frekuensi audio untuk event kampus.</p>
+              </div>
+            </div>
+            <div class="timeline-card-wrapper flex-shrink-0 w-80" data-aos="slide-up" data-aos-delay="300">
+              <div class="timeline-dot-wrapper"><div class="timeline-dot"><div class="timeline-pulse"></div></div></div>
+              <div class="timeline-card">
+                <h3 class="font-heading font-semibold text-base text-white mb-1">SMK Mekatronika</h3>
+                <p class="text-accent text-sm mb-2">Latar Belakang Pendidikan</p>
+                <p class="text-white/40 text-xs mb-3">Sebelum 2023</p>
+                <p class="text-white/60 text-sm leading-relaxed">Elektronika, perawatan hardware, dan dasar-dasar mekatronika.</p>
+              </div>
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+
+      
+      <div class="md:hidden">
+        <div class="timeline-vertical relative pl-8 border-l-2 border-dark-border">
+          {% for exp in experiences %}
+          <div class="timeline-v-item relative mb-10" data-aos="fade-up" data-aos-delay="{{ loop.index0 * 100 }}">
+            <div class="timeline-v-dot"></div>
+            <div class="timeline-card">
+              <h3 class="font-heading font-semibold text-base text-white mb-1">{{ exp.role }}</h3>
+              <p class="text-accent text-sm mb-2">{{ exp.organization or '' }}</p>
+              <p class="text-white/40 text-xs mb-3">
+                {% if exp.start_date %}{{ exp.start_date.strftime('%b %Y') }}{% endif %}
+                {% if exp.start_date and (exp.end_date or exp.is_current) %} — {% endif %}
+                {% if exp.is_current %}Sekarang{% elif exp.end_date %}{{ exp.end_date.strftime('%b %Y') }}{% endif %}
+              </p>
+              <p class="text-white/60 text-sm leading-relaxed">{{ exp.description or '' }}</p>
+            </div>
+          </div>
+          {% else %}
+          <div class="timeline-v-item relative mb-10" data-aos="fade-up">
+            <div class="timeline-v-dot"></div>
+            <div class="timeline-card">
+              <h3 class="font-heading font-semibold text-base text-white mb-1">Staff NOC FTI UKSW</h3>
+              <p class="text-accent text-sm mb-2">Divisi Hardware & Multimedia</p>
+              <p class="text-white/40 text-xs mb-3">2023 — Sekarang</p>
+              <p class="text-white/60 text-sm leading-relaxed">Troubleshooting hardware, instalasi OS, dukungan teknis multimedia.</p>
+            </div>
+          </div>
+          <div class="timeline-v-item relative mb-10" data-aos="fade-up" data-aos-delay="100">
+            <div class="timeline-v-dot"></div>
+            <div class="timeline-card">
+              <h3 class="font-heading font-semibold text-base text-white mb-1">Teknisi Multimedia</h3>
+              <p class="text-accent text-sm mb-2">FTI UKSW</p>
+              <p class="text-white/40 text-xs mb-3">2023 — Sekarang</p>
+              <p class="text-white/60 text-sm leading-relaxed">Kamera profesional, sound system, live streaming.</p>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+  <section id="projects" class="py-24 lg:py-32 relative">
+    <div class="max-w-7xl mx-auto px-6">
+      
+      <div class="flex items-center gap-4 mb-12" data-aos="fade-right">
+        <span class="text-accent font-heading font-semibold text-sm tracking-widest uppercase">05</span>
+        <h2 class="font-heading font-bold text-3xl md:text-4xl">Projects</h2>
+        <div class="flex-1 h-px bg-dark-border"></div>
+      </div>
+
+      
+      <div class="flex flex-wrap gap-3 mb-12" data-aos="fade-up" data-aos-delay="100">
+        <button class="filter-tab active" data-filter="all">All</button>
+        <button class="filter-tab" data-filter="Web">Web</button>
+        <button class="filter-tab" data-filter="Analisis">Analisis</button>
+        <button class="filter-tab" data-filter="Database">Database</button>
+        <button class="filter-tab" data-filter="ERP">ERP</button>
+      </div>
+
+      
+      <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {% for project in projects %}
+        <div class="project-card" data-category="{{ project.technologies or 'Web' }}" data-aos="fade-up" data-aos-delay="{{ (loop.index0 % 3) * 100 }}">
+          <div class="project-image-wrapper">
+            {% if project.image_url %}
+            <img src="{{ project.image_url }}" alt="{{ project.title }}" class="project-image" loading="lazy">
+            {% else %}
+            <div class="project-image-placeholder">
+              <i data-lucide="folder-open" class="w-12 h-12 text-white/20"></i>
+            </div>
+            {% endif %}
+            <div class="project-overlay">
+              <p class="text-white/90 text-sm leading-relaxed">{{ project.short_description or project.full_description or '' }}</p>
+              <div class="flex gap-3 mt-4">
+                {% if project.github_url %}
+                <a href="{{ project.github_url }}" target="_blank" rel="noopener" class="project-link" aria-label="GitHub">
+                  <i data-lucide="github" class="w-4 h-4"></i>
+                </a>
+                {% endif %}
+                {% if project.live_url %}
+                <a href="{{ project.live_url }}" target="_blank" rel="noopener" class="project-link" aria-label="Live Demo">
+                  <i data-lucide="external-link" class="w-4 h-4"></i>
+                </a>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+          <div class="p-5">
+            <h3 class="font-heading font-semibold text-base text-white mb-2">{{ project.title }}</h3>
+            <p class="text-white/50 text-sm mb-3 line-clamp-2">{{ project.short_description or '' }}</p>
+            <div class="flex flex-wrap gap-2">
+              {% if project.technologies %}
+                {% for tech in project.technologies.split(',') %}
+                <span class="tech-badge">{{ tech.strip() }}</span>
+                {% endfor %}
+              {% endif %}
+            </div>
+          </div>
+        </div>
+        {% else %}
+        
+        <div class="project-card" data-category="Analisis" data-aos="fade-up">
+          <div class="project-image-wrapper"><div class="project-image-placeholder"><i data-lucide="bar-chart-3" class="w-12 h-12 text-white/20"></i></div></div>
+          <div class="p-5">
+            <h3 class="font-heading font-semibold text-base text-white mb-2">MyRepublic — Analisis Proses Bisnis</h3>
+            <p class="text-white/50 text-sm mb-3">Analisis proses bisnis menggunakan UML dengan StarUML</p>
+            <div class="flex flex-wrap gap-2"><span class="tech-badge">UML</span><span class="tech-badge">StarUML</span></div>
+          </div>
+        </div>
+        <div class="project-card" data-category="Analisis" data-aos="fade-up" data-aos-delay="100">
+          <div class="project-image-wrapper"><div class="project-image-placeholder"><i data-lucide="cooking-pot" class="w-12 h-12 text-white/20"></i></div></div>
+          <div class="p-5">
+            <h3 class="font-heading font-semibold text-base text-white mb-2">Dapur Weida — Proses Bisnis</h3>
+            <p class="text-white/50 text-sm mb-3">Pengembangan dan analisis proses bisnis</p>
+            <div class="flex flex-wrap gap-2"><span class="tech-badge">Analisis</span><span class="tech-badge">UML</span></div>
+          </div>
+        </div>
+        <div class="project-card" data-category="ERP" data-aos="fade-up" data-aos-delay="200">
+          <div class="project-image-wrapper"><div class="project-image-placeholder"><i data-lucide="building-2" class="w-12 h-12 text-white/20"></i></div></div>
+          <div class="p-5">
+            <h3 class="font-heading font-semibold text-base text-white mb-2">Hotel Front One — Sistem Enterprise</h3>
+            <p class="text-white/50 text-sm mb-3">Implementasi sistem enterprise menggunakan Adempiere ERP</p>
+            <div class="flex flex-wrap gap-2"><span class="tech-badge">Adempiere</span><span class="tech-badge">ERP</span></div>
+          </div>
+        </div>
+        <div class="project-card" data-category="Database" data-aos="fade-up" data-aos-delay="300">
+          <div class="project-image-wrapper"><div class="project-image-placeholder"><i data-lucide="database" class="w-12 h-12 text-white/20"></i></div></div>
+          <div class="p-5">
+            <h3 class="font-heading font-semibold text-base text-white mb-2">BI / Data Warehouse</h3>
+            <p class="text-white/50 text-sm mb-3">Proyek Business Intelligence dan Data Warehouse</p>
+            <div class="flex flex-wrap gap-2"><span class="tech-badge">BI</span><span class="tech-badge">Data Warehouse</span></div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+
+     
+      <div class="text-center mt-12" data-aos="fade-up">
+        <button id="view-all-projects" class="btn-secondary group">
+          <span>View All Projects</span>
+          <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  
+  <section id="contact" class="py-24 lg:py-32 relative">
+    <div class="max-w-7xl mx-auto px-6">
+      
+      <div class="flex items-center gap-4 mb-16" data-aos="fade-right">
+        <span class="text-accent font-heading font-semibold text-sm tracking-widest uppercase">06</span>
+        <h2 class="font-heading font-bold text-3xl md:text-4xl">Contact</h2>
+        <div class="flex-1 h-px bg-dark-border"></div>
+      </div>
+
+      <div class="grid lg:grid-cols-5 gap-12 lg:gap-16">
+        
+        <div class="lg:col-span-2" data-aos="fade-right" data-aos-delay="100">
+          <div class="contact-badge">
+            <div class="badge-glow"></div>
+            <div class="badge-content relative z-10">
+              <div class="badge-photo-wrapper mb-4">
+                {% if profile and profile.profile_image_url %}
+                <img src="{{ profile.profile_image_url }}" alt="{{ profile.name if profile else 'Profile' }}" class="badge-photo" loading="lazy">
+                {% else %}
+                <div class="badge-photo-placeholder"><i data-lucide="user" class="w-10 h-10 text-white/30"></i></div>
+                {% endif %}
+              </div>
+              <div class="w-12 h-0.5 bg-gradient-to-r from-accent to-purple-brand rounded-full mx-auto mb-4"></div>
+              <h3 class="font-heading font-bold text-xl text-white mb-1">{{ profile.name if profile else 'Bram Hendrawan' }}</h3>
+              <p class="text-accent text-sm mb-1">{{ profile.professional_title if profile else 'Sistem Informasi Student' }}</p>
+              <p class="text-white/40 text-xs mb-6">{{ profile.location if profile and profile.location else 'UKSW Salatiga' }}</p>
+              <div class="flex items-center justify-center gap-3">
+                {% if profile and profile.github_url %}
+                <a href="{{ profile.github_url }}" target="_blank" rel="noopener" class="badge-social" aria-label="GitHub"><i data-lucide="github"></i></a>
+                {% else %}
+                <a href="#" class="badge-social" aria-label="GitHub"><i data-lucide="github"></i></a>
+                {% endif %}
+                {% if profile and profile.instagram_url %}
+                <a href="{{ profile.instagram_url }}" target="_blank" rel="noopener" class="badge-social" aria-label="Instagram"><i data-lucide="instagram"></i></a>
+                {% else %}
+                <a href="#" class="badge-social" aria-label="Instagram"><i data-lucide="instagram"></i></a>
+                {% endif %}
+                {% if profile and profile.linkedin_url %}
+                <a href="{{ profile.linkedin_url }}" target="_blank" rel="noopener" class="badge-social" aria-label="LinkedIn"><i data-lucide="linkedin"></i></a>
+                {% else %}
+                <a href="#" class="badge-social" aria-label="LinkedIn"><i data-lucide="linkedin"></i></a>
+                {% endif %}
+                {% if profile and profile.tiktok_url %}
+                <a href="{{ profile.tiktok_url }}" target="_blank" rel="noopener" class="badge-social" aria-label="TikTok"><i data-lucide="music-2"></i></a>
+                {% else %}
+                <a href="#" class="badge-social" aria-label="TikTok"><i data-lucide="music-2"></i></a>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        
+        <div class="lg:col-span-3" data-aos="fade-left" data-aos-delay="200">
+          <h3 class="font-heading font-semibold text-xl text-white mb-6">Kirim Pesan</h3>
+          <form id="contact-form" method="POST" action="{{ url_for('utama.contact') }}" class="space-y-5" novalidate>
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+            <div class="form-group">
+              <label for="contact-name" class="form-label">Your Name</label>
+              <input type="text" id="contact-name" name="name" class="form-input" placeholder="Masukkan nama Anda" required>
+              <span class="form-error" data-for="contact-name"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="contact-email" class="form-label">Your Email</label>
+              <input type="email" id="contact-email" name="email" class="form-input" placeholder="email@example.com" required>
+              <span class="form-error" data-for="contact-email"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="contact-subject" class="form-label">Subject</label>
+              <input type="text" id="contact-subject" name="subject" class="form-input" placeholder="Subjek pesan">
+              <span class="form-error" data-for="contact-subject"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="contact-message" class="form-label">Your Message</label>
+              <textarea id="contact-message" name="message" class="form-input form-textarea" placeholder="Tulis pesan Anda..." rows="5" required></textarea>
+              <span class="form-error" data-for="contact-message"></span>
+            </div>
+
+            <button type="submit" id="contact-submit" class="btn-primary w-full justify-center group">
+              <span>Send Message</span>
+              <i data-lucide="send" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+  <footer class="border-t border-dark-border py-8">
+    <div class="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p class="text-white/40 text-sm">
+        &copy; {{ "2026" }} {{ profile.name if profile else 'Bram Hendrawan' }} — Sistem Informasi UKSW
+      </p>
+      <div class="flex items-center gap-4">
+        {% if profile and profile.github_url %}
+        <a href="{{ profile.github_url }}" target="_blank" rel="noopener" class="text-white/30 hover:text-accent transition-colors" aria-label="GitHub"><i data-lucide="github" class="w-4 h-4"></i></a>
+        {% endif %}
+        {% if profile and profile.instagram_url %}
+        <a href="{{ profile.instagram_url }}" target="_blank" rel="noopener" class="text-white/30 hover:text-accent transition-colors" aria-label="Instagram"><i data-lucide="instagram" class="w-4 h-4"></i></a>
+        {% endif %}
+        {% if profile and profile.linkedin_url %}
+        <a href="{{ profile.linkedin_url }}" target="_blank" rel="noopener" class="text-white/30 hover:text-accent transition-colors" aria-label="LinkedIn"><i data-lucide="linkedin" class="w-4 h-4"></i></a>
+        {% endif %}
+      </div>
+    </div>
+  </footer>
+
+  
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+  
+  <script src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.js"></script>
+
+  
+  <script src="{{ url_for('static', filename='utama/js/main.js') }}"></script>
+  <script src="{{ url_for('static', filename='utama/js/animations.js') }}"></script>
+</body>
+</html>
+

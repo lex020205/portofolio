@@ -1,0 +1,73 @@
+{% extends "admin/base.html" %}
+
+{% block title %}Skills{% endblock %}
+
+{% block content %}
+<div class="row g-4">
+  <div class="col-lg-5">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h2 class="h5 mb-3">{% if skill %}Edit Skill{% else %}Tambah Skill{% endif %}</h2>
+        <form method="POST" enctype="multipart/form-data" action="{% if skill %}{{ url_for('admin.skills_edit', item_id=skill.id) }}{% else %}{{ url_for('admin.skills_create') }}{% endif %}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          {% for field, errors in form.errors.items() %}
+            {% for error in errors %}
+            <div class="alert alert-danger py-2">{{ form[field].label.text }}: {{ error }}</div>
+            {% endfor %}
+          {% endfor %}
+          <div class="mb-3">{{ form.name.label(class_='form-label') }} {{ form.name(class_='form-control') }}</div>
+          <div class="mb-3">{{ form.category.label(class_='form-label') }} {{ form.category(class_='form-control') }}</div>
+          <div class="mb-3">{{ form.level.label(class_='form-label') }} {{ form.level(class_='form-control') }}</div>
+          <div class="mb-3">{{ form.icon.label(class_='form-label') }} {{ form.icon(class_='form-control') }}</div>
+          <div class="mb-3">{{ form.image_url.label(class_='form-label') }} {{ form.image_url(class_='form-control', placeholder='Opsional: URL foto/icon') }}</div>
+          <div class="mb-3">{{ form.image_file.label(class_='form-label') }} {{ form.image_file(class_='form-control') }}</div>
+          {% if skill and skill.image_url %}
+          <img src="{{ skill.image_url }}" alt="{{ skill.name }}" class="admin-preview-image mb-3">
+          {% endif %}
+          <div class="mb-3">{{ form.description.label(class_='form-label') }} {{ form.description(class_='form-control', rows='4') }}</div>
+          <div class="mb-3">{{ form.display_order.label(class_='form-label') }} {{ form.display_order(class_='form-control') }}</div>
+          <div class="form-check mb-3">{{ form.is_active(class_='form-check-input') }} {{ form.is_active.label(class_='form-check-label') }}</div>
+          <button class="btn btn-dark w-100" type="submit">Simpan</button>
+        </form>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-7">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h2 class="h5 mb-0">Daftar Skills</h2>
+          <a href="{{ url_for('admin.skills') }}" class="btn btn-outline-secondary btn-sm">Refresh</a>
+        </div>
+        {% if skills %}
+        <div class="table-responsive">
+          <table class="table align-middle">
+            <thead><tr><th>Foto</th><th>Nama</th><th>Kategori</th><th>Level</th><th>Aktif</th><th></th></tr></thead>
+            <tbody>
+              {% for item in skills %}
+              <tr>
+                <td>{% if item.image_url or item.icon %}<img src="{{ item.image_url or item.icon }}" alt="{{ item.name }}" class="admin-thumb">{% else %}<span class="text-muted">-</span>{% endif %}</td>
+                <td>{{ item.name }}</td>
+                <td>{{ item.category or '-' }}</td>
+                <td>{{ item.level or '-' }}</td>
+                <td>{{ 'Ya' if item.is_active else 'Tidak' }}</td>
+                <td class="text-end">
+                  <a href="{{ url_for('admin.skills_edit', item_id=item.id) }}" class="btn btn-sm btn-outline-primary">Edit</a>
+                  <form method="POST" action="{{ url_for('admin.skills_delete', item_id=item.id) }}" class="d-inline" onsubmit="return confirm('Hapus skill ini?');">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <button class="btn btn-sm btn-outline-danger" type="submit">Hapus</button>
+                  </form>
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        {% else %}
+        <p class="text-muted mb-0">Belum ada skill.</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

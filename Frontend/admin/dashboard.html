@@ -1,0 +1,33 @@
+{% extends "admin/base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="row">
+  <div class="col-12 mb-4">
+    <div class="p-4 p-md-5 bg-white rounded-4 shadow-sm">
+      <h1 class="display-6 fw-bold">Selamat Datang, {{ current_user.username }}!</h1>
+      <p class="text-muted mb-0">Kelola profil, skill, pengalaman, proyek, dan pesan masuk dari satu panel.</p>
+    </div>
+  </div>
+</div>
+
+<div class="row g-4 mb-4">
+  <div class="col-md-6 col-lg-3"><div class="card shadow-sm"><div class="card-body text-center"><h6 class="text-muted">Skills</h6><div class="display-6 fw-bold">{{ stats.skills }}</div></div></div></div>
+  <div class="col-md-6 col-lg-3"><div class="card shadow-sm"><div class="card-body text-center"><h6 class="text-muted">Experiences</h6><div class="display-6 fw-bold">{{ stats.experiences }}</div></div></div></div>
+  <div class="col-md-6 col-lg-3"><div class="card shadow-sm"><div class="card-body text-center"><h6 class="text-muted">Projects</h6><div class="display-6 fw-bold">{{ stats.projects }}</div></div></div></div>
+  <div class="col-md-6 col-lg-3"><div class="card shadow-sm"><div class="card-body text-center"><h6 class="text-muted">Messages</h6><div class="display-6 fw-bold">{{ stats.messages }}</div></div></div></div>
+</div>
+
+<div class="card shadow-sm">
+  <div class="card-body">
+    <div class="d-flex flex-wrap gap-2">
+      <a href="{{ url_for('admin.profiles') }}" class="btn btn-outline-dark">Profile</a>
+      <a href="{{ url_for('admin.skills') }}" class="btn btn-outline-dark">Skills</a>
+      <a href="{{ url_for('admin.experience') }}" class="btn btn-outline-dark">Experience</a>
+      <a href="{{ url_for('admin.projects') }}" class="btn btn-outline-dark">Projects</a>
+      <a href="{{ url_for('admin.messages') }}" class="btn btn-outline-dark">Messages</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

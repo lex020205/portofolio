@@ -1,0 +1,63 @@
+{% extends "admin/base.html" %}
+
+{% block title %}Profile{% endblock %}
+
+{% block content %}
+<div class="row g-4">
+  <div class="col-lg-5">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h2 class="h5 mb-3">Data Profile</h2>
+        <form method="POST" enctype="multipart/form-data">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          {% for field, errors in form.errors.items() %}
+            {% for error in errors %}
+            <div class="alert alert-danger py-2">{{ form[field].label.text }}: {{ error }}</div>
+            {% endfor %}
+          {% endfor %}
+          <div class="mb-3">{{ form.name.label(class_='form-label') }} {{ form.name(class_='form-control') }}</div>
+          <div class="mb-3">{{ form.professional_title.label(class_='form-label') }} {{ form.professional_title(class_='form-control') }}</div>
+          <div class="mb-3">{{ form.short_bio.label(class_='form-label') }} {{ form.short_bio(class_='form-control') }}</div>
+          <div class="mb-3">{{ form.about.label(class_='form-label') }} {{ form.about(class_='form-control', rows='5') }}</div>
+          <div class="mb-3">{{ form.phone.label(class_='form-label') }} {{ form.phone(class_='form-control') }}</div>
+          <div class="mb-3">{{ form.location.label(class_='form-label') }} {{ form.location(class_='form-control') }}</div>
+          <div class="mb-3">{{ form.instagram_url.label(class_='form-label') }} {{ form.instagram_url(class_='form-control', placeholder='https://instagram.com/username') }}</div>
+          <div class="mb-3">{{ form.github_url.label(class_='form-label') }} {{ form.github_url(class_='form-control', placeholder='https://github.com/username') }}</div>
+          <div class="mb-3">{{ form.linkedin_url.label(class_='form-label') }} {{ form.linkedin_url(class_='form-control', placeholder='https://linkedin.com/in/username') }}</div>
+          <div class="mb-3">{{ form.tiktok_url.label(class_='form-label') }} {{ form.tiktok_url(class_='form-control', placeholder='https://tiktok.com/@username') }}</div>
+          <div class="mb-3 d-none">{{ form.cv_url.label(class_='form-label') }} {{ form.cv_url(class_='form-control') }}</div>
+          <div class="mb-3">{{ form.cv_file.label(class_='form-label') }} {{ form.cv_file(class_='form-control', accept='.jpg,.jpeg') }}
+            <div class="form-text">Format JPG saja (maks. ukuran file sesuai batas server).</div>
+          </div>
+          {% if profile and profile.cv_url %}
+          <div class="mb-3">
+            <a href="{{ profile.cv_url }}" target="_blank" rel="noopener" class="btn btn-outline-light btn-sm">Lihat CV Saat Ini</a>
+          </div>
+          {% endif %}
+          <div class="mb-3">{{ form.profile_image_url.label(class_='form-label') }} {{ form.profile_image_url(class_='form-control', placeholder='Opsional: URL gambar') }}</div>
+          <div class="mb-3">{{ form.profile_image_file.label(class_='form-label') }} {{ form.profile_image_file(class_='form-control') }}</div>
+          <button class="btn btn-dark w-100" type="submit">Simpan Profile</button>
+        </form>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-7">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h2 class="h5 mb-3">Preview</h2>
+        {% if profile %}
+          {% if profile.profile_image_url %}
+          <img src="{{ profile.profile_image_url }}" alt="Foto {{ profile.name or 'profile' }}" class="admin-preview-image mb-3">
+          {% endif %}
+          <p class="mb-1 fw-semibold">{{ profile.name or '-' }}</p>
+          <p class="text-muted mb-1">{{ profile.professional_title or '-' }}</p>
+          <p class="mb-1">{{ profile.short_bio or '-' }}</p>
+          <p class="text-muted small mb-0">{{ profile.location or '-' }}</p>
+        {% else %}
+          <p class="text-muted mb-0">Belum ada data profile.</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
